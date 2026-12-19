@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- All app data (users, classes, bookings, favourites, theme, session) lives in the browser's localStorage through `src/lib/store.ts`; there is no backend. Why: the owner asked for a mockup and allowed localStorage.
+- Booking, promo, XP and badge rules are pure functions in `src/lib/fitspot.ts`, tested in `src/test/fitspot.test.ts`; components call them through the store. Why: rules stay testable without a browser.
+- Signed-in pages render inside `AppShell` (`src/components/fitspot/AppShell.tsx`), which does the role check and the nav. Why: the session is browser-only, so guards cannot run in route loaders.

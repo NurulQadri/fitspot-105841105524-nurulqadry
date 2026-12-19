@@ -10,33 +10,115 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as BookingSayaRouteImport } from './routes/booking-saya'
+import { Route as DashboardRouteImport } from './routes/dashboard'
+import { Route as KelasRouteImport } from './routes/kelas'
+import { Route as KelolaKelasRouteImport } from './routes/kelola-kelas'
+import { Route as ProfilRouteImport } from './routes/profil'
+import { Route as SemuaBookingRouteImport } from './routes/semua-booking'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BookingSayaRoute = BookingSayaRouteImport.update({
+  id: '/booking-saya',
+  path: '/booking-saya',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DashboardRoute = DashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KelasRoute = KelasRouteImport.update({
+  id: '/kelas',
+  path: '/kelas',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KelolaKelasRoute = KelolaKelasRouteImport.update({
+  id: '/kelola-kelas',
+  path: '/kelola-kelas',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProfilRoute = ProfilRouteImport.update({
+  id: '/profil',
+  path: '/profil',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SemuaBookingRoute = SemuaBookingRouteImport.update({
+  id: '/semua-booking',
+  path: '/semua-booking',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/booking-saya': typeof BookingSayaRoute
+  '/dashboard': typeof DashboardRoute
+  '/kelas': typeof KelasRoute
+  '/kelola-kelas': typeof KelolaKelasRoute
+  '/profil': typeof ProfilRoute
+  '/semua-booking': typeof SemuaBookingRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/booking-saya': typeof BookingSayaRoute
+  '/dashboard': typeof DashboardRoute
+  '/kelas': typeof KelasRoute
+  '/kelola-kelas': typeof KelolaKelasRoute
+  '/profil': typeof ProfilRoute
+  '/semua-booking': typeof SemuaBookingRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/booking-saya': typeof BookingSayaRoute
+  '/dashboard': typeof DashboardRoute
+  '/kelas': typeof KelasRoute
+  '/kelola-kelas': typeof KelolaKelasRoute
+  '/profil': typeof ProfilRoute
+  '/semua-booking': typeof SemuaBookingRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/booking-saya'
+    | '/dashboard'
+    | '/kelas'
+    | '/kelola-kelas'
+    | '/profil'
+    | '/semua-booking'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/booking-saya'
+    | '/dashboard'
+    | '/kelas'
+    | '/kelola-kelas'
+    | '/profil'
+    | '/semua-booking'
+  id:
+    | '__root__'
+    | '/'
+    | '/booking-saya'
+    | '/dashboard'
+    | '/kelas'
+    | '/kelola-kelas'
+    | '/profil'
+    | '/semua-booking'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  BookingSayaRoute: typeof BookingSayaRoute
+  DashboardRoute: typeof DashboardRoute
+  KelasRoute: typeof KelasRoute
+  KelolaKelasRoute: typeof KelolaKelasRoute
+  ProfilRoute: typeof ProfilRoute
+  SemuaBookingRoute: typeof SemuaBookingRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +130,59 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/booking-saya': {
+      id: '/booking-saya'
+      path: '/booking-saya'
+      fullPath: '/booking-saya'
+      preLoaderRoute: typeof BookingSayaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dashboard': {
+      id: '/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof DashboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/kelas': {
+      id: '/kelas'
+      path: '/kelas'
+      fullPath: '/kelas'
+      preLoaderRoute: typeof KelasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/kelola-kelas': {
+      id: '/kelola-kelas'
+      path: '/kelola-kelas'
+      fullPath: '/kelola-kelas'
+      preLoaderRoute: typeof KelolaKelasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/profil': {
+      id: '/profil'
+      path: '/profil'
+      fullPath: '/profil'
+      preLoaderRoute: typeof ProfilRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/semua-booking': {
+      id: '/semua-booking'
+      path: '/semua-booking'
+      fullPath: '/semua-booking'
+      preLoaderRoute: typeof SemuaBookingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  BookingSayaRoute: BookingSayaRoute,
+  DashboardRoute: DashboardRoute,
+  KelasRoute: KelasRoute,
+  KelolaKelasRoute: KelolaKelasRoute,
+  ProfilRoute: ProfilRoute,
+  SemuaBookingRoute: SemuaBookingRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
